@@ -2,13 +2,14 @@ import os
 
 FILE_NAME = "tasks.txt"
 
+# Function to add task
 def add_task():
     task = input("Enter new task: ")
     with open(FILE_NAME, "a") as file:
-        file.write("[ ] " + task + "\n")
+        file.write(task + "\n")
     print("Task added successfully!\n")
 
-
+# Function to view tasks
 def view_tasks():
     if not os.path.exists(FILE_NAME):
         print("No tasks found.\n")
@@ -17,7 +18,7 @@ def view_tasks():
     with open(FILE_NAME, "r") as file:
         tasks = file.readlines()
 
-    if not tasks:
+    if len(tasks) == 0:
         print("No tasks available.\n")
     else:
         print("\nYour Tasks:")
@@ -25,35 +26,7 @@ def view_tasks():
             print(f"{i}. {task.strip()}")
         print()
 
-
-def mark_completed():
-    if not os.path.exists(FILE_NAME):
-        print("No tasks found.\n")
-        return
-
-    with open(FILE_NAME, "r") as file:
-        tasks = file.readlines()
-
-    view_tasks()
-
-    try:
-        task_number = int(input("Enter task number to mark as completed: "))
-        if 1 <= task_number <= len(tasks):
-            if tasks[task_number - 1].startswith("[ ]"):
-                tasks[task_number - 1] = tasks[task_number - 1].replace("[ ]", "[✔]", 1)
-
-                with open(FILE_NAME, "w") as file:
-                    file.writelines(tasks)
-
-                print("Task marked as completed!\n")
-            else:
-                print("Task is already completed.\n")
-        else:
-            print("Invalid task number.\n")
-    except ValueError:
-        print("Please enter a valid number.\n")
-
-
+# Function to delete task
 def delete_task():
     if not os.path.exists(FILE_NAME):
         print("No tasks to delete.\n")
@@ -63,7 +36,6 @@ def delete_task():
         tasks = file.readlines()
 
     view_tasks()
-
     try:
         task_number = int(input("Enter task number to delete: "))
         if 1 <= task_number <= len(tasks):
@@ -78,14 +50,13 @@ def delete_task():
     except ValueError:
         print("Please enter a valid number.\n")
 
-
+# Main menu
 while True:
     print("==== TO-DO LIST ====")
     print("1. Add Task")
     print("2. View Tasks")
-    print("3. Mark Task as Completed")
-    print("4. Delete Task")
-    print("5. Exit")
+    print("3. Delete Task")
+    print("4. Exit")
 
     choice = input("Enter your choice: ")
 
@@ -94,10 +65,8 @@ while True:
     elif choice == "2":
         view_tasks()
     elif choice == "3":
-        mark_completed()
-    elif choice == "4":
         delete_task()
-    elif choice == "5":
+    elif choice == "4":
         print("Goodbye!")
         break
     else:
